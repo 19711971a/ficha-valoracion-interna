@@ -1,0 +1,222 @@
+index.html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Ficha de Tasación Interna</title>
+
+<style>
+:root{
+  --verde:#50AB90;
+  --gris:#4D4A4C;
+  --linea:#E0E0E0;
+}
+
+body{
+  font-family:"Helvetica Neue", Helvetica, Arial, sans-serif;
+  color:var(--gris);
+  margin:30px;
+  font-size:14px;
+}
+
+h1,h2{
+  color:var(--verde);
+  border-bottom:1px solid var(--linea);
+  padding-bottom:6px;
+}
+
+section{
+  margin-top:30px;
+  page-break-inside:avoid;
+}
+
+label{
+  font-weight:600;
+  margin-top:10px;
+  display:block;
+}
+
+input, textarea{
+  width:100%;
+  padding:6px;
+  margin-top:4px;
+  border:1px solid var(--linea);
+  font-family:inherit;
+}
+
+textarea{resize:vertical;}
+
+.row{
+  display:flex;
+  gap:12px;
+}
+.row>div{flex:1;}
+
+.paste{
+  border:2px dashed #ccc;
+  min-height:120px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#777;
+}
+
+button{
+  background:var(--verde);
+  color:#fff;
+  border:none;
+  padding:12px 20px;
+  cursor:pointer;
+  font-size:15px;
+}
+
+@media print{
+  button{display:none;}
+}
+</style>
+</head>
+
+<body>
+
+<script>
+// ACCESO SIMPLE
+(function(){
+  const clave="130171";
+  if(sessionStorage.getItem("agi_ok")) return;
+  const c=prompt("Acceso interno");
+  if(c!==clave) document.body.innerHTML="";
+  else sessionStorage.setItem("agi_ok","true");
+})();
+</script>
+
+<h1>Ficha de Tasación Interna</h1>
+<p>Informe de Tasación Profesional</p>
+
+<section>
+<h2>1. Identificación del inmueble</h2>
+<label>Dirección</label><input>
+<label>Referencia catastral</label><input>
+
+<p>
+<a href="https://www1.sedecatastro.gob.es" target="_blank">
+🔗 Consultar inmueble en Catastro
+</a>
+</p>
+
+<label>Imagen catastral (copiar / pegar)</label>
+<div class="paste" contenteditable="true">Pegar imagen aquí</div>
+</section>
+
+<section>
+<h2>2. Análisis de mercado</h2>
+<label><input type="checkbox"> Documentación verificada</label>
+</section>
+
+<section>
+<h2>3. Inmuebles comparables</h2>
+
+<div style="border:1px solid var(--linea);padding:12px;">
+<label>URL del comparable</label><input>
+<div class="row">
+  <div><label>Precio</label><input></div>
+  <div><label>m²</label><input></div>
+  <div><label>€/m²</label><input></div>
+</div>
+<label>Descripción breve</label><textarea rows="2"></textarea>
+<label>Foto principal (copiar / pegar)</label>
+<div class="paste" contenteditable="true">Pegar imagen aquí</div>
+</div>
+</section>
+
+<section>
+<h2>4. Ajustes cualitativos</h2>
+<label>Ubicación</label><textarea rows="2"></textarea>
+<label>Distribución</label><textarea rows="2"></textarea>
+<label>Baños</label><textarea rows="2"></textarea>
+<label>Estado</label><textarea rows="2"></textarea>
+<label>Extras</label><textarea rows="2"></textarea>
+<label>Ajuste final</label><textarea rows="3"></textarea>
+</section>
+
+<section>
+<h2>5. Rango de valor</h2>
+
+<label>Precio estimado de venta (€)</label>
+<input id="precio" type="number" oninput="calcular()">
+
+<div class="row">
+  <div><label>Venta rápida (−10%)</label><input id="rapido" readonly></div>
+  <div><label>Venta óptima</label><input id="optimo" readonly></div>
+</div>
+<div class="row">
+  <div><label>Venta poco probable (+20%)</label><input id="poco" readonly></div>
+  <div><label>Fuera de mercado (+30%)</label><input id="fuera" readonly></div>
+</div>
+</section>
+
+<section>
+<h2>6. Estrategia de precio</h2>
+<p><strong>🟢 Venta óptima:</strong> máximo interés y negociación equilibrada.</p>
+<p><strong>🟡 Venta rápida:</strong> orientada a liquidez.</p>
+<p><strong>🔴 Venta poco probable:</strong> pocas llamadas.</p>
+<p><strong>⛔ Fuera de mercado:</strong> estancamiento del anuncio.</p>
+</section>
+
+<section>
+<h2>7. Conclusión profesional</h2>
+<p id="conclusion"></p>
+<label>Observaciones finales</label>
+<textarea rows="4"></textarea>
+</section>
+
+<section>
+<h2>Contacto directo</h2>
+<p>
+📞 603 36 34 87 · 613 60 72 19<br>
+📍 Av. la Glorieta, 32 – 46260 Alberic, Valencia
+</p>
+<img src="RUTA_QR.png" style="max-width:150px;">
+</section>
+
+<p style="font-size:12px;color:#666;text-align:center;margin-top:20px;">
+Este informe ha sido elaborado por <strong>Auraad Giammona Inmobiliaria</strong>
+como herramienta de análisis y asesoramiento profesional.
+</p>
+
+<button onclick="window.print()">Generar PDF final</button>
+
+<script>
+function calcular(){
+  const p=parseFloat(document.getElementById("precio").value);
+  if(!p) return;
+  document.getElementById("rapido").value=Math.round(p*0.9);
+  document.getElementById("optimo").value=Math.round(p);
+  document.getElementById("poco").value=Math.round(p*1.2);
+  document.getElementById("fuera").value=Math.round(p*1.3);
+
+  document.getElementById("conclusion").innerHTML=
+  `El análisis sitúa el valor del inmueble en torno a
+  <strong>${p.toLocaleString("es-ES")} €</strong>, correspondiente
+  al rango de venta óptima, donde el mercado responde con mayor interés
+  y menor presión negociadora.`;
+}
+
+// SOLO IMÁGENES AL PEGAR
+document.addEventListener("paste",e=>{
+  if(!e.target.classList.contains("paste")) return;
+  e.preventDefault();
+  for(const i of e.clipboardData.items){
+    if(i.type.includes("image")){
+      const img=document.createElement("img");
+      img.src=URL.createObjectURL(i.getAsFile());
+      img.style.maxWidth="100%";
+      e.target.innerHTML="";
+      e.target.appendChild(img);
+    }
+  }
+});
+</script>
+
+</body>
+</html>
